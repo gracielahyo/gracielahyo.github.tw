@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Twice Galaxy ✨🌙</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Reset */
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at center, #15002b 0%, #0a0012 100%);
+      color: #eee;
+      min-height: 100vh;
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    /* Sparkles background */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw;
+      height: 100vh;
+      background:
+        radial-gradient(circle, #fff 2px, transparent 3px) 10px 10px,
+        radial-gradient(circle, #fff 1.5px, transparent 2px) 50px 50px,
+        radial-gradient(circle, #f0a 1.2px, transparent 1.8px) 80px 40px,
+        radial-gradient(circle, #aff 1.2px, transparent 1.8px) 200px 100px;
+      background-repeat: repeat;
+      background-size: 100px 100px;
+      pointer-events: none;
+      opacity: 0.15;
+      z-index: 0;
+      animation: twinkle 8s infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0%, 100% {opacity: 0.15;}
+      50% {opacity: 0.35;}
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+      z-index: 10;
+    }
+
+    header h1 {
+      font-size: 4rem;
+      background: linear-gradient(45deg, #ff85a2, #ffdb7d, #ff85a2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 6px;
+      filter: drop-shadow(0 0 5px #ff85a2);
+      user-select: none;
+    }
+
+    header p {
+      font-size: 1.3rem;
+      margin-top: 10px;
+      color: #f4a7c4;
+      font-weight: 600;
+      font-style: italic;
+      text-shadow: 0 0 8px #f4a7c4;
+      user-select: none;
+    }
+
+    /* Sticker container */
+    .stickers {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      z-index: 20;
+    }
+
+    .sticker {
+      width: 60px;
+      height: 60px;
+      cursor: default;
+      user-select: none;
+      filter: drop-shadow(0 0 6px #f4a7c4);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .sticker:nth-child(2) {
+      animation-delay: 1.2s;
+      width: 50px;
+      height: 50px;
+    }
+
+    .sticker:nth-child(3) {
+      animation-delay: 2.3s;
+      width: 70px;
+      height: 70px;
+    }
+
+    @keyframes float {
+      0%, 100% {transform: translateY(0);}
+      50% {transform: translateY(-15px);}
+    }
+
+    .main-photo {
+      width: 350px;
+      border-radius: 40px;
+      box-shadow: 0 15px 40px #ff85a2aa;
+      transition: transform 0.4s ease;
+      cursor: pointer;
+      z-index: 10;
+      margin-bottom: 50px;
+    }
+
+    .main-photo:hover {
+      transform: scale(1.07) rotate(3deg);
+      box-shadow: 0 25px 60px #ff85a2ee;
+    }
+
+    /* Members grid */
+    .members {
+      max-width: 1000px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+      gap: 30px;
+      z-index: 10;
+    }
+
+    .member-card {
+      background: linear-gradient(145deg, #1c0a39, #340f5c);
+      border-radius: 30px;
+      box-shadow: 0 8px 20px #ff85a2aa;
+      padding: 25px 20px;
+      text-align: center;
+      transition: box-shadow 0.3s ease, transform 0.3s ease;
+      cursor: default;
+      color: #f4a7c4;
+      user-select: none;
+    }
+
+    .member-card:hover {
+      box-shadow: 0 15px 40px #ffb0cb;
+      transform: translateY(-8px);
+    }
+
+    .member-photo {
+      width: 100%;
+      border-radius: 25px;
+      box-shadow: 0 8px 20px #ff85a2cc;
+      margin-bottom: 18px;
+      object-fit: cover;
+      user-select: none;
+    }
+
+    .member-name {
+      font-weight: 700;
+      font-size: 1.6rem;
+      letter-spacing: 1.5px;
+      color: #ffc3d6;
+      margin-bottom: 8px;
+      text-shadow: 0 0 8px #ff85a2;
+    }
+
+    .member-role {
+      font-size: 1rem;
+      font-style: italic;
+      color: #f7a8bc;
+      text-shadow: 0 0 4px #ffb6c1;
+    }
+
+    footer {
+      margin-top: 60px;
+      font-size: large 200%;
+      font-style: italic;
+      color: #f3a3c1;
+      filter: drop-shadow(0 0 6px #ff85a2);
+      user-select: none;
+    }
+
+    /* Responsive */
+    @media(max-width: 600px) {
+      header h1 {
+        font-size: 2.8rem;
+      }
+
+      .main-photo {
+        width: 90vw;
+      }
+
+      .members {
+        gap: 20px;
+        grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Stickers on side -->
+  <div class="stickers" aria-label="Decorative stickers">
+    <img class="sticker" src="https://twemoji.maxcdn.com/v/latest/svg/1f31f.svg" alt="Star sticker" />
+    <img class="sticker" src="https://twemoji.maxcdn.com/v/latest/svg/1f31a.svg" alt="Moon sticker" />
+    <img class="sticker" src="https://twemoji.maxcdn.com/v/latest/svg/1f338.svg" alt="Flower sticker" />
+  </div>
+
+  <header>
+    <h1>Twice Galaxy ✨🌙</h1>
+    <p>The brightest stars in K-pop universe!</p>
+  </header>
+
+  <img src="twice _ icon _ © HD TWICE PHOTOS.jfif"
+    alt="TWICE group photo"
+    class="main-photo"
+    title="TWICE group"
+  />
+
+  <section class="members" aria-label="TWICE members list">
+    <article class="member-card" tabindex="0">
+        <img src="twice nayeon.jfif"
+        alt="Nayeon"
+        class="member-photo"
+        loading="lazy"
+      />
+      <h3 class="member-name">Nayeon</h3>
+      <p class="member-role">Lead Vocalist, Lead Dancer, unnie</p>
+    </article>
+
+    <article class="member-card" tabindex="0">
+      <img src="Jeongyeon THIS IS FOR digipack photobook scan….jfif"
+        src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Jeongyeon.png"
+        alt="Jeongyeon"
+        class="member-photo"
+        loading="lazy"
+      />
+      <h3 class="member-name">Jeongyeon</h3>
+      <p class="member-role">Lead Vocalist</p>
+    </article>
+
+    <article class="member-card" tabindex="0">
+      <img
+        src="[SCAN] Twice 4th Full Album “THIS IS FOR” Digipack….jfif"
+        alt="Momo"
+        class="member-photo"
+        loading="lazy"
+      />
+      <h3 class="member-name">Momo</h3>
+      <p class="member-role">Main Dancer, Vocalist</p>
+    </article>
+
+    <article class="member-card" tabindex="0">
+      <img
+        src="dc2e6543-1973-48da-a8dd-81423c8ce03d.jfif"
+        alt="Sana"
+        class="member-photo"
+        loading="lazy"
+      />
+      <h3 class="member-name">Sana</h3>
+      <p class="member-role">Vocalist</p>
+    </article>
+
+    <article class="member-card" tabindex="0">
+      <img
+        src="jihyo concept icon _this is for_.jfif"
+        alt="Jihyo"
+        class="member-photo"
+        loading="lazy"
+      />
+      <h3 class="member-name">Jihyo</h3>
+      <p class="member-role">Main Vocalist, Leader</p>
+    </article>
+
+    <article class="member-card" tabindex="0">
+      <img
+        src="mina concept icon _this is for_.jfif"
+        alt="Mina"
+        class="member-photo"
+        loading="lazy"
+      />
+      <h3 class="member-name">Mina</h3>
+      <p class="member-role">Main Dancer, Vocalist</p>
+    </article>
+
+    <article class="member-card" tabindex="0">
+      <img
+        src="[account dedicated to twice] dahyun twice - this….jfif"
+        alt="Dahyun"
+        class="member-photo"
+        loading="lazy"
+      />
+      <h3 class="member-name">Dahyun</h3>
+      <p class="member-role">Lead Rapper, Vocalist</p>
+    </article>
+
+    <article class="member-card" tabindex="0">
+      <img
+        src="119b94a3-e584-442c-ab00-d1935e0b1113.jfif"
+        alt="Chaeyoung"
+        class="member-photo"
+        loading="lazy"
+      />
+      <h3 class="member-name">Chaeyoung</h3>
+      <p class="member-role">Main Rapper, Vocalist</p>
+    </article>
+
+    <article class="member-card" tabindex="0">
+      <img
+        src="tzuyu twice.jfif"
+        alt="Tzuyu"
+        class="member-photo"
+        loading="lazy"
+      />
+      <h3 class="member-name">Tzuyu</h3>
+      <p class="member-role">Lead Dancer, Vocalist, Visual, maknae</p>
+    </article>
+  </section>
+
+  <footer>
+    Made with 💖 in the Twice Galaxy by GRACIELAHYO GLXYY !
+  </footer>
+</body>
+</html>
